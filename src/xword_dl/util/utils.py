@@ -120,3 +120,70 @@ def read_config_values(heading: str):
     subsettings = {k.replace("-", "_"): raw_subsettings[k] for k in raw_subsettings}
 
     return subsettings
+
+def puz_to_ipuz(p):
+    """Convert a puzpy Puzzle to an ipuz v2 crossword dict"""
+    W, H = p.width, p.height
+    numbering = p.clue_numbering()
+
+    rebus_cells = {}
+    r = p.rebus()
+    if r.has_rebus():
+        for i in r.get_rebus_squares():
+            sol = r.get_rebus_solution(i)
+            if sol is not None:
+                rebus_cells[i] = sol
+
+    solution = []
+    for i in range(H):
+        row = []
+        for j in range(W):
+            idx = i * W + j
+            if idx in rebus_cells:
+                row.append(rebus_cells[idx])
+            else:
+                ch = p.solution[idx]
+                if ch == '.':
+                    row.append('#')
+                elif ch in ('?', '-'):
+                    row.append(None)
+                else:
+                    row.append(ch)
+        solution.append(row)
+
+    numbered = {}                           
+    for direction in (numbering.across, numbering.down):
+        for entry in direction:
+            numbered.setdefault(entry['cell'], entry['num'])
+
+    puzzle = [
+        [
+            '#'
+            if solution[i][j] == '#'
+            else numbered.get(i * W + j)
+            for j in range(W)
+        ]
+        for i in range(H)
+    ]
+
+    clues = {
+        'Across': [[e['num'], e['clue'], e['cell']] for e in numbering.across],
+        'Down':   [[e['num'], e['clue'], e['cell']] for e in numbering.down],
+    }
+
+    ipuz = {
+        'version': 'http://ipuz.org/v2',
+        'kind': ['http://ipuz.org/crossword'],
+        'dimensions': {'width': W, 'height': H},
+        'puzzle': puzzle,
+        'solution': solution,
+        'clues': clues,
+    }
+
+    for key, attr in (('title', 'title'), ('author', 'author'),
+                      ('copyright', 'copyright'), ('notes', 'notes')):
+        value = getattr(p, attr, None)
+        if value:
+            ipuz[key] = value
+
+    return ipuz
