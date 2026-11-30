@@ -1,12 +1,15 @@
+from __future__ import annotations
 import os
 import sys
 
+import json
 import dateparser
 import emoji
 import unidecode as _unidecode
 import yaml
 from puz import Puzzle
 from unidecode import unidecode
+from typing import Any
 
 from html2text import html2text
 
@@ -30,6 +33,9 @@ class XWordDLException(Exception):
 
 
 def save_puzzle(puzzle: Puzzle, filename: str):
+    filename = (
+        filename[:-4] + ".ipuz" if type(puzzle) is IPuzzle else filename
+    )  # give it the right extension
     if not os.path.exists(filename):
         puzzle.save(filename)
         msg = (
@@ -121,69 +127,116 @@ def read_config_values(heading: str):
 
     return subsettings
 
-def puz_to_ipuz(p):
+
+"""An extended puzpy class that carries an ipuz v2 iteration"""
+
+
+class IPuzzle(Puzzle):
+    def __init__(self, puz):
+        super().__init__()
+        self._adopt_state(puz)
+        self.ipuz: dict[str, Any] = self._puz_to_ipuz(puz)
+
+    def _adopt_state(self, src: Puzzle) -> None:
+        """Copy serializable puzzle state from src, resetting helpers."""
+        self.preamble = src.preamble
+        self.postscript = src.postscript
+        self.title = src.title
+        self.author = src.author
+        self.copyright = src.copyright
+        self.width = src.width
+        self.height = src.height
+        self.version = src.version
+        self.fileversion = src.fileversion
+        self.encoding = src.encoding
+        self.unk1 = src.unk1
+        self.unk2 = src.unk2
+        self.scrambled_cksum = src.scrambled_cksum
+        self.fill = src.fill
+        self.solution = src.solution
+        self.clues = list(src.clues)
+        self.notes = src.notes
+        self.extensions = dict(src.extensions)
+        self._extensions_order = list(src._extensions_order)
+        self.puzzletype = src.puzzletype
+        self.solution_state = src.solution_state
+        self.helpers = {}
+
     """Convert a puzpy Puzzle to an ipuz v2 crossword dict"""
-    W, H = p.width, p.height
-    numbering = p.clue_numbering()
 
-    rebus_cells = {}
-    r = p.rebus()
-    if r.has_rebus():
-        for i in r.get_rebus_squares():
-            sol = r.get_rebus_solution(i)
-            if sol is not None:
-                rebus_cells[i] = sol
+    def _puz_to_ipuz(self, p: Puzzle):
+        W, H = p.width, p.height
+        numbering = p.clue_numbering()
 
-    solution = []
-    for i in range(H):
-        row = []
-        for j in range(W):
-            idx = i * W + j
-            if idx in rebus_cells:
-                row.append(rebus_cells[idx])
-            else:
-                ch = p.solution[idx]
-                if ch == '.':
-                    row.append('#')
-                elif ch in ('?', '-'):
-                    row.append(None)
+        rebus_cells = {}
+        r = p.rebus()
+        if r.has_rebus():
+            for i in r.get_rebus_squares():
+                sol = r.get_rebus_solution(i)
+                if sol is not None:
+                    rebus_cells[i] = sol
+
+        solution = []
+        for i in range(H):
+            row = []
+            for j in range(W):
+                idx = i * W + j
+                if idx in rebus_cells:
+                    row.append(rebus_cells[idx])
                 else:
-                    row.append(ch)
-        solution.append(row)
+                    ch = p.solution[idx]
+                    if ch == ".":
+                        row.append("#")
+                    elif ch in ("?", "-"):
+                        row.append(None)
+                    else:
+                        row.append(ch)
+            solution.append(row)
 
-    numbered = {}                           
-    for direction in (numbering.across, numbering.down):
-        for entry in direction:
-            numbered.setdefault(entry['cell'], entry['num'])
+        numbered = {}
+        for direction in (numbering.across, numbering.down):
+            for entry in direction:
+                numbered.setdefault(entry["cell"], entry["num"])
 
-    puzzle = [
-        [
-            '#'
-            if solution[i][j] == '#'
-            else numbered.get(i * W + j)
-            for j in range(W)
+        puzzle = [
+            [
+                "#" if solution[i][j] == "#" else numbered.get(i * W + j)
+                for j in range(W)
+            ]
+            for i in range(H)
         ]
-        for i in range(H)
-    ]
 
-    clues = {
-        'Across': [[e['num'], e['clue'], e['cell']] for e in numbering.across],
-        'Down':   [[e['num'], e['clue'], e['cell']] for e in numbering.down],
-    }
+        clues = {
+            "Across": [[e["num"], e["clue"], e["cell"]] for e in numbering.across],
+            "Down": [[e["num"], e["clue"], e["cell"]] for e in numbering.down],
+        }
 
-    ipuz = {
-        'version': 'http://ipuz.org/v2',
-        'kind': ['http://ipuz.org/crossword'],
-        'dimensions': {'width': W, 'height': H},
-        'puzzle': puzzle,
-        'solution': solution,
-        'clues': clues,
-    }
+        ipuz = {
+            "version": "http://ipuz.org/v2",
+            "kind": ["http://ipuz.org/crossword"],
+            "dimensions": {"width": W, "height": H},
+            "puzzle": puzzle,
+            "solution": solution,
+            "clues": clues,
+        }
 
-    for key, attr in (('title', 'title'), ('author', 'author'),
-                      ('copyright', 'copyright'), ('notes', 'notes')):
-        value = getattr(p, attr, None)
-        if value:
-            ipuz[key] = value
+        for key, attr in (
+            ("title", "title"),
+            ("author", "author"),
+            ("copyright", "copyright"),
+            ("notes", "notes"),
+        ):
+            value = getattr(p, attr, None)
+            if value:
+                ipuz[key] = value
 
-    return ipuz
+        return ipuz
+
+    def save(self, filename: str) -> None:
+        if filename.endswith(".puz"):
+            filename = filename[:-4] + ".ipuz"  # give it the right extension
+        with open(filename, "w", encoding="utf-8") as f:
+            json.dump(self.ipuz, f, ensure_ascii=False, indent=2)
+
+    def tobytes(self) -> bytes:
+        return json.dumps(self.ipuz, ensure_ascii=False, indent=2).encode("utf-8")
