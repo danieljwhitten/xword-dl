@@ -12,7 +12,7 @@ class BostonGlobeDownloader(PuzzmoDownloader):
         super().__init__(**kwargs)
 
         headers = headers = {
-            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:156.0) Gecko/20100101 Firefox/156.0",
+            "User-Agent": "Mozilla/5.0",
             "Accept": "*/*",
             "Content-Type": "application/json",
             "Origin": "https://www.puzzmo.com",
