@@ -2,6 +2,7 @@ from __future__ import annotations
 import os
 import sys
 
+import re
 import json
 import dateparser
 import emoji
@@ -240,3 +241,13 @@ class IPuzzle(Puzzle):
 
     def tobytes(self) -> bytes:
         return json.dumps(self.ipuz, ensure_ascii=False, indent=2).encode("utf-8")
+
+# Emoji byte range
+EMOJI_RE = re.compile(
+    r"(?:[\U0001F000-\U0001FAFF\u2600-\u27BF\u2190-\u21FF\u2B00-\u2BFF\u2900-\u297F]"
+    r"|[\uFE0E\uFE0F\u200D])"
+)
+
+def is_emoji(s: str) -> bool:
+    stripped = s.strip("\uFE0F\u200D")
+    return bool(stripped) and all(EMOJI_RE.fullmatch(c) for c in stripped)

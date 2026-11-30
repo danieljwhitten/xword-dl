@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from .puzzmodownloader import PuzzmoDownloader
-from ..util import join_bylines, XWordDLException, IPuzzle
+from ..util import join_bylines, XWordDLException, IPuzzle, is_emoji, sanitize_for_puzfile
 
 
 class BostonGlobeDownloader(PuzzmoDownloader):
@@ -158,9 +158,22 @@ class BostonGlobeMiniDownloader(BostonGlobeDownloader):
         solver_url = self.find_solver(url)
         xword_data = self.fetch_data(solver_url)
         puzzle = self.parse_xword(xword_data)
-        # No need to sanitize, ipuz is utf-8
-        # puzzle = sanitize_for_puzfile(
-        #    puzzle, preserve_html=self.settings.get("preserve_html", False)
-        # )
-        puzzle = IPuzzle(puzzle)
+        if puzzle.has_rebus() and any([is_emoji(puzzle.rebus().get_rebus_solution(i)) for i in puzzle.rebus().get_rebus_squares()]):
+                puzzle = IPuzzle(puzzle) # No need to sanitize, ipuz is utf-8
+                for i, row in enumerate(puzzle.ipuz["solution"]):
+                    for j, sol in enumerate(row):
+                        if is_emoji(sol):
+                            existing = puzzle.ipuz["puzzle"][i][j]
+                            # keep cell number if it's there, add emoji as pre-fill
+                            cell_part = existing if isinstance(existing, int) else None
+                            if cell_part is not None:
+                                puzzle.ipuz["puzzle"][i][j] = {"cell": cell_part, "value": sol}
+                            else:
+                                puzzle.ipuz["puzzle"][i][j] = {"value": sol}
+#                            puzzle.ipuz["solution"][i][j] = None
+                return puzzle
+                
+        puzzle = sanitize_for_puzfile(
+            puzzle, preserve_html=self.settings.get("preserve_html", False)
+        )
         return puzzle
