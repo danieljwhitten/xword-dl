@@ -1,3 +1,4 @@
+import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -32,5 +33,10 @@ class IndiaMiniDownloader(AmuseLabsDownloader):
             ).date()
         except (TypeError, ValueError):
             self.date = self.date
+
+        puzzle.solution = re.sub(
+            r"-", ".", puzzle.solution
+        )  # has blanks as - instead of .
+        puzzle.fill = re.sub(r"[^.]", "-", puzzle.solution)
 
         return puzzle
