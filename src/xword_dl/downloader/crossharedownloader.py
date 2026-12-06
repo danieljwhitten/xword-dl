@@ -54,7 +54,7 @@ class CrosshareDownloader(BaseDownloader):
 
     def parse_xword(self, xw_data):
         puzzle = puz.Puzzle()
-        puzzle.set_version(b"2.0")
+        #        puzzle.set_version(b"2.0")
         puzzle.title = xw_data.get("title", "").strip()
         puzzle.author = xw_data.get("authorName", "").strip()
         puzzle.width, puzzle.height = xw_data.get("size", {}).values()

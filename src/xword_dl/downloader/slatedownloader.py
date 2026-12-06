@@ -25,10 +25,10 @@ class SlateDownloader(CrosshareDownloader):
     def date_from_url(self, url):
         match = re.search(r"([a-z]{3}-\d{1,2}-\d{4})\.html$", url, re.IGNORECASE)
         if match:
-            self.date = datetime.datetime.strptime(match.group(1), "%b-%d-%Y").date()
+            self.date = datetime.datetime.strptime(match.group(1), "%b-%-d-%Y").date()
 
     def find_latest(self) -> str:
-        link_regex = rf"^https://slate.com/life/\d{{4}}/\d{{2}}/.*?{self.play_url_prefix}-[a-z]{{3}}-\d{{2}}-\d{{4}}\.html"
+        link_regex = rf"^https://slate.com/life/\d{{4}}/\d{{2}}/.*?{self.play_url_prefix}-[a-z]{{3}}-\d{{1,2}}-\d{{4}}\.html"
 
         res = self.session.get(self.landing_url)
         soup = BeautifulSoup(res.text, "html.parser")
