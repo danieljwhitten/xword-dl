@@ -1,3 +1,4 @@
+import re
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -40,6 +41,14 @@ class HindustanTimesMiniDownloader(HindustanTimesDownloader):
     outlet = "Hindustan Times Mini"
     outlet_prefix = "Hindustan Times Mini"
     url_set = "hindustantimes-crossword-mini"
+
+    def parse_xword(self, xw_data):
+        puzzle = super().parse_xword(xw_data)
+        puzzle.solution = re.sub(
+            r"-", ".", puzzle.solution
+        )  # Slate mini has blanks as - instead of .
+        puzzle.fill = re.sub(r"[^.]", "-", puzzle.solution)
+        return puzzle
 
 
 class HindustanTimesSundayDownloader(HindustanTimesDownloader):
