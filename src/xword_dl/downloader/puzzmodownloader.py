@@ -215,7 +215,7 @@ class PuzzmoDownloader(BaseDownloader):
                         solution += "."
 
             elif section == "clues":
-                if clue_parts := re.match(r"([AD])(\d{1,2})\.(.*)", line):
+                if clue_parts := re.match(r"([AD])(\d{1,3})\.(.*)", line):
                     clue_text = clue_parts[3]
                     markdown_sigils = "/*-_~^"
                     for sigil in markdown_sigils:
