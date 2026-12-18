@@ -10,6 +10,7 @@ Supported outlets:
 |*Crossword Club*|`club`|✔️|✔️|✔️|
 |*Billboard*|`bill`|✔️|||
 |*Boston Globe Sunday*|`bgs`|✔️|✔️||
+|*Boston Globe Mini*|`bgm`|✔️|✔️||
 |*The Daily Beast*|`db`|✔️|||
 |*Daily Pop*|`pop`|✔️|✔️||
 |*Der Standard*|`std`|✔️||✔️|
