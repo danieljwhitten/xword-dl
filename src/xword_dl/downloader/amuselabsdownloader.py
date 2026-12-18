@@ -508,3 +508,31 @@ def deobfuscate_rawc(rawc: str) -> str:
                 candidate_queue.append(new_candidate)
 
     return "{}"
+
+
+class PuzzleFeedDownloader(AmuseLabsDownloader):
+    url_base = "https://app.amuselabs.com/app/"
+    url_set = 'sfstandard-crossword'
+    command = "pf"
+    outlet = "AmuseLabs Puzzle Feed Crossword"
+    outlet_prefix = "AmuseLabs Puzzle Feed"
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+
+        self.picker_url = f"{self.url_base}date-picker?set={self.url_set}"
+        self.url_from_id = (
+            f"{self.url_base}crossword?id={{puzzle_id}}&set={self.url_set}"
+        )
+
+    def find_by_date(
+        self, dt
+    ):  # allows `date=%Y-%m-%d` instead of `id=prefix_%Y%m%d`
+        return f"{self.url_base}crossword?set={self.url_set}&date={dt:%Y-%m-%d}"
+
+
+class PuzzleFeedMiniDownloader(PuzzleFeedDownloader):
+    url_set = 'sfstandard-mini'
+    command = "pfm"
+    outlet = "AmuseLabs Puzzle Feed Mini Crossword"
+    outlet_prefix = "AmuseLabs Puzzle Feed Mini"
