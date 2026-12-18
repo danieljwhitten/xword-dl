@@ -254,8 +254,11 @@ class PuzzmoDownloader(BaseDownloader):
             puzzle.markup()
 
         if has_rebus:
+            if any(ord(c) > 255 for c in rebus_table):
+                puzzle.set_version("2.0")
+                puzzle.encoding = puz.ENCODING_UTF8
             puzzle.extensions[b"GRBS"] = bytes(rebus_board)
-            puzzle.extensions[b"RTBL"] = rebus_table.encode(puz.ENCODING)
+            puzzle.extensions[b"RTBL"] = rebus_table.encode(puzzle.encoding)
             puzzle._extensions_order.extend([b"GRBS", b"RTBL"])
             puzzle.rebus()
 

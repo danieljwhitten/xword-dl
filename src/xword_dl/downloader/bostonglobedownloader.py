@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from .puzzmodownloader import PuzzmoDownloader
-from ..util import join_bylines, XWordDLException
+from ..util import join_bylines, XWordDLException, IPuzzle, is_emoji, sanitize_for_puzfile
 
 
 class BostonGlobeDownloader(PuzzmoDownloader):
@@ -12,7 +12,7 @@ class BostonGlobeDownloader(PuzzmoDownloader):
         super().__init__(**kwargs)
 
         headers = headers = {
-            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:156.0) Gecko/20100101 Firefox/156.0",
+            "User-Agent": "Mozilla/5.0",
             "Accept": "*/*",
             "Content-Type": "application/json",
             "Origin": "https://www.puzzmo.com",
@@ -131,3 +131,49 @@ class BostonGlobeSundayDownloader(BostonGlobeDownloader):
         self.date = dt.date()
         # In practice, setting the date_string above does everything we need here.
         return ""
+
+
+# Non-Sunday puzzles have emojis, which need iPuz
+class BostonGlobeMiniDownloader(BostonGlobeDownloader):
+    command = "bgm"
+    outlet = "Boston Globe Mini"
+    outlet_prefix = "Boston Globe Mini"
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.puzzle_set = "bg-mini-crossword"
+
+    def find_latest(self):
+        today = datetime.now(ZoneInfo("America/New_York"))
+        return self.find_by_date(today)
+
+    def find_by_date(self, dt):
+        self.date_string = dt.date().isoformat()
+        self.date = dt.date()
+        # In practice, setting the date_string above does everything we need here.
+        return ""
+
+    def download(self, url: str):
+        """Download, parse, and return a puzzle at a given URL."""
+        solver_url = self.find_solver(url)
+        xword_data = self.fetch_data(solver_url)
+        puzzle = self.parse_xword(xword_data)
+        if puzzle.has_rebus() and any([is_emoji(puzzle.rebus().get_rebus_solution(i)) for i in puzzle.rebus().get_rebus_squares()]):
+                puzzle = IPuzzle(puzzle) # No need to sanitize, ipuz is utf-8
+                for i, row in enumerate(puzzle.ipuz["solution"]):
+                    for j, sol in enumerate(row):
+                        if is_emoji(sol):
+                            existing = puzzle.ipuz["puzzle"][i][j]
+                            # keep cell number if it's there, add emoji as pre-fill
+                            cell_part = existing if isinstance(existing, int) else None
+                            if cell_part is not None:
+                                puzzle.ipuz["puzzle"][i][j] = {"cell": cell_part, "value": sol}
+                            else:
+                                puzzle.ipuz["puzzle"][i][j] = {"value": sol}
+#                            puzzle.ipuz["solution"][i][j] = None
+                return puzzle
+                
+        puzzle = sanitize_for_puzfile(
+            puzzle, preserve_html=self.settings.get("preserve_html", False)
+        )
+        return puzzle
