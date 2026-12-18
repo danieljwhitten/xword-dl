@@ -12,6 +12,7 @@ Supported outlets:
 |*Chicago Sun-Times Chicago Mini*|`cstm`|✔️|✔️||
 |*Chicago Sun-Times Full*|`cst`|✔️|✔️||
 |*Boston Globe Sunday*|`bgs`|✔️|✔️||
+|*Boston Globe Mini*|`bgm`|✔️|✔️||
 |*The Daily Beast*|`db`|✔️|||
 |*Daily Pop*|`pop`|✔️|✔️||
 |*Der Standard*|`std`|✔️||✔️|

@@ -54,6 +54,12 @@ jobs:
       - name: Test Boston Globe Sunday by date
         if: '!cancelled()'
         run: xword-dl bgs -d 11/15/26
+      - name: Test Boston Globe Mini latest
+        if: '!cancelled()'
+        run: xword-dl bgm
+      - name: Test Boston Globe Mini by date
+        if: '!cancelled()'
+        run: xword-dl bgm -d 11/25/26
       - name: Test Crossword Club latest
         if: '!cancelled()'
         run: xword-dl club
