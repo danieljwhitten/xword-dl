@@ -60,6 +60,21 @@ jobs:
       - name: Test Boston Globe Mini by date
         if: '!cancelled()'
         run: xword-dl bgm -d 11/25/26
+      - name: Test AmuseLabs Puzzle Feed latest
+        if: '!cancelled()'
+        run: xword-dl pf
+      - name: Test AmuseLabs Puzzle feed by date
+        if: '!cancelled()'
+        run: xword-dl pf -d 12/15/26
+      - name: Test AmuseLabs Puzzle Feed Mini latest
+        if: '!cancelled()'
+        run: xword-dl pfm
+      - name: Test AmuseLabs Puzzle feed Mini by date
+        if: '!cancelled()'
+        run: xword-dl pfm -d 12/15/26
+#      - name: Test Billboard latest
+#        if: '!cancelled()'
+#        run: xword-dl bill
       - name: Test Crossword Club latest
         if: '!cancelled()'
         run: xword-dl club

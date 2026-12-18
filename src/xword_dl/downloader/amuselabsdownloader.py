@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup, Tag
 
 from collections import deque
 from typing import List
+from zoneinfo import ZoneInfo
 
 from .basedownloader import BaseDownloader
 from ..util import XWordDLException, unidecode
@@ -508,3 +509,42 @@ def deobfuscate_rawc(rawc: str) -> str:
                 candidate_queue.append(new_candidate)
 
     return "{}"
+
+
+class PuzzleFeedDownloader(AmuseLabsDownloader):
+    url_base = "https://app.amuselabs.com/app/"
+    url_set = "sfstandard-crossword"
+    command = "pf"
+    outlet = "AmuseLabs Puzzle Feed Crossword"
+    outlet_prefix = "AmuseLabs Puzzle Feed"
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+
+        self.picker_url = f"{self.url_base}date-picker?set={self.url_set}"
+        self.url_from_id = (
+            f"{self.url_base}crossword?id={{puzzle_id}}&set={self.url_set}"
+        )
+
+    def find_by_date(self, dt):  # allows `date=%Y-%m-%d` instead of `id=prefix_%Y%m%d`
+        return f"{self.url_base}crossword?set={self.url_set}&date={dt:%Y-%m-%d}"
+
+    def parse_xword(self, xw_data):
+        puzzle = super().parse_xword(xw_data)
+        # Time zone can throw off date processing, try to extract timestamp and time
+        # zone from data, otherwise leave as-is
+        try:
+            self.date = datetime.datetime.fromtimestamp(
+                xw_data["publishTime"] / 1000, tz=ZoneInfo(xw_data["publishTimeZone"])
+            ).date()
+        except (TypeError, ValueError):
+            pass
+
+        return puzzle
+
+
+class PuzzleFeedMiniDownloader(PuzzleFeedDownloader):
+    url_set = "sfstandard-mini"
+    command = "pfm"
+    outlet = "AmuseLabs Puzzle Feed Mini Crossword"
+    outlet_prefix = "AmuseLabs Puzzle Feed Mini"

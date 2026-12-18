@@ -6,6 +6,8 @@ Supported outlets:
 
 |Outlet|Keyword|Download latest|Search by date|Search by URL|
 |------|-------|:-------------:|:------------:|:-----------:|
+|*AmuseLabs Puzzle Feed Crossword*|`pf`|✔️|✔️||
+|*AmuseLabs Puzzle Feed Mini Crossword*|`pfm`|✔️|✔️||
 |*Atlantic*|`atl`|✔️|✔️||
 |*Crossword Club*|`club`|✔️|✔️|✔️|
 |*Billboard*|`bill`|✔️|||
