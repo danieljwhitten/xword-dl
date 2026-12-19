@@ -1,4 +1,5 @@
 *.puz
+*.ipuz
 _version.py
 
 # then the following is from https://github.com/github/gitignore
