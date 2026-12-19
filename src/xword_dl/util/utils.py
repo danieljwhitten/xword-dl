@@ -244,80 +244,75 @@ class IPuzzle(Puzzle):
 
     def mirror_ipuz(self):
         data = self.ipuz
-        w = data["dimensions"]["width"]
-        h = data["dimensions"]["height"]
-        block_tok = str(data.get("block", "#"))
+        w, h = data["dimensions"]["width"], data["dimensions"]["height"]
+        sol = data["solution"]
     
-        def raw_value(cell):
-            """Pull the letter/block out of any cell form ipuz allows."""
-            if isinstance(cell, dict):
-                return cell.get("value")
-            if isinstance(cell, list):
-                return raw_value(cell[0]) if cell else block_tok
-            return cell
+        def value(cell):
+            return cell.get("value") if isinstance(cell, dict) else cell
     
         def is_block(r, c):
             if not (0 <= r < h and 0 <= c < w):
-                return True  # outside the grid counts as a block
-            grid = data.get("solution") or data["puzzle"]
-            v = raw_value(grid[r][c]) if c < len(grid[r]) else None
-            return v is None or str(v) == block_tok
+                return True
+            return value(sol[r][c]) in ("#", None, 0)
     
-        def white(r, c):
-            return not is_block(r, c)
+        def run_len(r, c, dr, dc):
+            n = 0
+            while not is_block(r, c):
+                n += 1
+                r, c = r + dr, c + dc
+            return n
     
-        # 1. Standard left-to-right numbering on the ORIGINAL grid. This is the
-        #    numbering the file's clue lists already use, so it must survive
-        #    the mirror unchanged.
-        numbers = {}  # (r, c) -> clue number
-        n = 1
-        for r in range(h):
-            for c in range(w):
-                if is_block(r, c):
-                    continue
-                starts_across = (c == 0 or is_block(r, c - 1)) and white(r, c + 1)
-                starts_down = (r == 0 or is_block(r - 1, c)) and white(r + 1, c)
-                if starts_across or starts_down:
-                    numbers[(r, c)] = n
-                    n += 1
+        def entries(block_fn):                       # same order/rule as assignNumbers()
+            out, num = [], 1
+            for r in range(h):
+                for c in range(w):
+                    if block_fn(r, c):
+                        continue
+                    across = block_fn(r, c - 1) and not block_fn(r, c + 1)
+                    down = block_fn(r - 1, c) and not block_fn(r + 1, c)
+                    if across or down:
+                        if across:
+                            out.append(("across", num, r, c, run_len(r, c, 0, 1)))
+                        if down:
+                            out.append(("down", num, r, c, run_len(r, c, 1, 0)))
+                        num += 1
+            return out
+    
+        texts = {"across": {}, "down": {}}
+        for key, items in data["clues"].items():
+            d = "across" if "across" in key.lower() else "down"
+            for e in items:
+                if isinstance(e, list):
+                    texts[d][int(e[0])] = e[1]
+    
+        orig = {(d, r, c): num for d, num, r, c, _ in entries(is_block)}
+    
+        def mirror_block(r, c):
+            return is_block(r, w - 1 - c)
+    
+        across, down = [], []
+        for d, num, r, c, L in entries(mirror_block):
+            if d == "across":
+                src = orig[("across", r, w - 1 - (c + L - 1))]
+                across.append([num, texts["across"][src]])
+            else:
+                src = orig[("down", r, w - 1 - c)]
+                down.append([num, texts["down"][src]])
+    
+        def plain(cell):
+            v = value(cell)
+            return "#" if v in ("#", None, 0) else str(v)
+    
+        mirrored = [[plain(sol[r][w - 1 - c]) for c in range(w)] for r in range(h)]
     
         out = copy.deepcopy(data)
-    
-        # 2. Reverse every row, carrying each numbered cell's number to its
-        #    new (mirrored) position via the ipuz "cell" property.
-        for key in ("puzzle", "solution"):
-            grid = out.get(key)
-            if not isinstance(grid, list):
-                continue
-            new_grid = []
-            for r in range(h):
-                row = grid[r] if r < len(grid) else []
-                new_row = []
-                for c in range(w):
-                    src = row[w - 1 - c] if w - 1 - c < len(row) else 0
-                    num = numbers.get((r, w - 1 - c))
-                    if num is not None:
-                        if isinstance(src, dict):
-                            src = {**src, "cell": num}
-                        else:
-                            src = {"cell": num, "value": src}
-                    new_row.append(src)
-                new_grid.append(new_row)
-            out[key] = new_grid
-    
-        # 3. The third element of each clue tuple is the entry's start index in
-        #    the flat grid. Re-point it at the mirrored position so it stays
-        #    meaningful (harmless to skip if your renderer ignores it).
-        start_index = {num: r * w + (w - 1 - c) for (r, c), num in numbers.items()}
-        clues = out.get("clues")
-        if isinstance(clues, dict):
-            for entries in clues.values():
-                if not isinstance(entries, list):
-                    continue
-                for i, entry in enumerate(entries):
-                    if (isinstance(entry, list) and len(entry) >= 3
-                            and isinstance(entry[0], int)
-                            and entry[0] in start_index):
-                        entry[2] = start_index[entry[0]]
-    
+        out["kind"] = ["http://ipuz.org/crossword#1"]
+        out["solution"] = mirrored    
+        starts = {(r, c): num for _d, num, r, c, _L in entries(mirror_block)}
+        out["puzzle"] = [
+            [num if (num := starts.get((r, c))) else ("#" if mirrored[r][c] == "#" else 0)
+            for c in range(w)]
+            for r in range(h)
+        ]
+        out["clues"] = {"Across": across, "Down": down} # no third element needed
         self.ipuz = out 
