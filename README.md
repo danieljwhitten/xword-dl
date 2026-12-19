@@ -37,6 +37,7 @@ Supported outlets:
 |*Irish Times Daily 8*|`it8`|✔️|✔️||
 |*Irish Times Simplex*|`its`|✔️|✔️||
 |*Irish Times Crosaire*|`itc`|✔️|✔️||
+|*Honolulu Civil Beat*|`cb`|✔️|||
 |*Los Angeles Times*|`lat`|✔️|✔️||
 |*Los Angeles Times Midi*|`latd`|✔️|||
 |*Los Angeles Times Mini*|`latm`|✔️|✔️||
