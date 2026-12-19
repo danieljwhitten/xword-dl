@@ -1,3 +1,5 @@
+import re
+
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -27,5 +29,10 @@ class CivilBeatDownloader(AmuseLabsDownloader):
             ).date()
         except (TypeError, ValueError):
             pass
+
+        puzzle.solution = re.sub(
+            r"-", ".", puzzle.solution
+        )  # has blanks as - instead of .
+        puzzle.fill = re.sub(r"[^.]", "-", puzzle.solution)
 
         return puzzle
