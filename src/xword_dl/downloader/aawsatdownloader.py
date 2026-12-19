@@ -1,12 +1,8 @@
-import requests, copy
-
-from datetime import datetime, timedelta
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from .amuselabsdownloader import AmuseLabsDownloader
 from ..util import (
-    join_bylines,
-    XWordDLException,
     IPuzzle,
 )
 
@@ -26,9 +22,7 @@ class AAwsatDownloader(AmuseLabsDownloader):
             f"{self.url_base}crossword?id={{puzzle_id}}&set={self.url_set}"
         )
 
-    def find_by_date(
-        self, dt
-    ):  # allows `date=%Y-%m-%d` instead of `id=prefix_%Y%m%d`
+    def find_by_date(self, dt):  # allows `date=%Y-%m-%d` instead of `id=prefix_%Y%m%d`
         return f"{self.url_base}crossword?set={self.url_set}&date={dt:%Y-%m-%d}"
 
     def parse_xword(self, xw_data):
@@ -49,7 +43,6 @@ class AAwsatDownloader(AmuseLabsDownloader):
         solver_url = self.find_solver(url)
         xword_data = self.fetch_data(solver_url)
         puzzle = self.parse_xword(xword_data)
-        rebus = puzzle.rebus()
         puzzle = IPuzzle(puzzle)  # No need to sanitize, ipuz is utf-8
         puzzle.mirror_ipuz()
         return puzzle

@@ -7,6 +7,7 @@ Supported outlets:
 |Outlet|Keyword|Download latest|Search by date|Search by URL|
 |------|-------|:-------------:|:------------:|:-----------:|
 |*Atlantic*|`atl`|✔️|✔️||
+|*Asharq Al-Awsat (الشرق الأوسط)*|`aaa`|✔️|✔️||
 |*Crossword Club*|`club`|✔️|✔️|✔️|
 |*Billboard*|`bill`|✔️|||
 |*The Daily Beast*|`db`|✔️|||
