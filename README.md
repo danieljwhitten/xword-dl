@@ -9,6 +9,7 @@ Supported outlets:
 |*AmuseLabs Puzzle Feed Crossword*|`pf`|✔️|✔️||
 |*AmuseLabs Puzzle Feed Mini Crossword*|`pfm`|✔️|✔️||
 |*Atlantic*|`atl`|✔️|✔️||
+|*Asharq Al-Awsat (الشرق الأوسط)*|`aaa`|✔️|✔️||
 |*Crossword Club*|`club`|✔️|✔️|✔️|
 |*Billboard*|`bill`|✔️|||
 |*Chicago Sun-Times Chicago Mini*|`cstm`|✔️|✔️||

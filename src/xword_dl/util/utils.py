@@ -257,22 +257,22 @@ class IPuzzle(Puzzle):
         data = self.ipuz
         w, h = data["dimensions"]["width"], data["dimensions"]["height"]
         sol = data["solution"]
-    
+
         def value(cell):
             return cell.get("value") if isinstance(cell, dict) else cell
-    
+
         def is_block(r, c):
             if not (0 <= r < h and 0 <= c < w):
                 return True
             return value(sol[r][c]) in ("#", None, 0)
-    
+
         def run_len(r, c, dr, dc, block_fn):
             n = 0
             while not block_fn(r, c):
                 n += 1
                 r, c = r + dr, c + dc
             return n
-        
+
         def entries(block_fn):
             out, num = [], 1
             for r in range(h):
@@ -283,9 +283,13 @@ class IPuzzle(Puzzle):
                     down = block_fn(r - 1, c) and not block_fn(r + 1, c)
                     if across or down:
                         if across:
-                            out.append(("across", num, r, c, run_len(r, c, 0, 1, block_fn)))
+                            out.append(
+                                ("across", num, r, c, run_len(r, c, 0, 1, block_fn))
+                            )
                         if down:
-                            out.append(("down", num, r, c, run_len(r, c, 1, 0, block_fn)))
+                            out.append(
+                                ("down", num, r, c, run_len(r, c, 1, 0, block_fn))
+                            )
                         num += 1
             return out
 
@@ -295,12 +299,12 @@ class IPuzzle(Puzzle):
             for e in items:
                 if isinstance(e, list):
                     texts[d][int(e[0])] = e[1]
-    
+
         orig = {(d, r, c): num for d, num, r, c, _ in entries(is_block)}
-    
+
         def mirror_block(r, c):
             return is_block(r, w - 1 - c)
-    
+
         across, down = [], []
         for d, num, r, c, L in entries(mirror_block):
             if d == "across":
@@ -309,21 +313,25 @@ class IPuzzle(Puzzle):
             else:
                 src = orig[("down", r, w - 1 - c)]
                 down.append([num, texts["down"][src]])
-    
+
         def plain(cell):
             v = value(cell)
             return "#" if v in ("#", None, 0) else str(v)
-    
+
         mirrored = [[plain(sol[r][w - 1 - c]) for c in range(w)] for r in range(h)]
-    
+
         out = copy.deepcopy(data)
         out["kind"] = ["http://ipuz.org/crossword#1"]
-        out["solution"] = mirrored    
+        out["solution"] = mirrored
         starts = {(r, c): num for _d, num, r, c, _L in entries(mirror_block)}
         out["puzzle"] = [
-            [num if (num := starts.get((r, c))) else ("#" if mirrored[r][c] == "#" else 0)
-            for c in range(w)]
+            [
+                num
+                if (num := starts.get((r, c)))
+                else ("#" if mirrored[r][c] == "#" else 0)
+                for c in range(w)
+            ]
             for r in range(h)
         ]
-        out["clues"] = {"Across": across, "Down": down} # no third element needed
-        self.ipuz = out 
+        out["clues"] = {"Across": across, "Down": down}  # no third element needed
+        self.ipuz = out

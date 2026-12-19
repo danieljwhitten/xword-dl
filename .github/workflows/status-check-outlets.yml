@@ -72,6 +72,12 @@ jobs:
       - name: Test AmuseLabs Puzzle feed Mini by date
         if: '!cancelled()'
         run: xword-dl pfm -d 12/15/26
+      - name: Test Asharq Al-Awsat latest
+        if: '!cancelled()'
+        run: xword-dl aaa
+      - name: Test Asharq Al-Awsat by date
+        if: '!cancelled()'
+        run: xword-dl aaa -d 12/19/26
 #      - name: Test Billboard latest
 #        if: '!cancelled()'
 #        run: xword-dl bill
