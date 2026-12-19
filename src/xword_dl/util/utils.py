@@ -255,14 +255,14 @@ class IPuzzle(Puzzle):
                 return True
             return value(sol[r][c]) in ("#", None, 0)
     
-        def run_len(r, c, dr, dc):
+        def run_len(r, c, dr, dc, block_fn):
             n = 0
-            while not is_block(r, c):
+            while not block_fn(r, c):
                 n += 1
                 r, c = r + dr, c + dc
             return n
-    
-        def entries(block_fn):                       # same order/rule as assignNumbers()
+        
+        def entries(block_fn):
             out, num = [], 1
             for r in range(h):
                 for c in range(w):
@@ -272,12 +272,12 @@ class IPuzzle(Puzzle):
                     down = block_fn(r - 1, c) and not block_fn(r + 1, c)
                     if across or down:
                         if across:
-                            out.append(("across", num, r, c, run_len(r, c, 0, 1)))
+                            out.append(("across", num, r, c, run_len(r, c, 0, 1, block_fn)))
                         if down:
-                            out.append(("down", num, r, c, run_len(r, c, 1, 0)))
+                            out.append(("down", num, r, c, run_len(r, c, 1, 0, block_fn)))
                         num += 1
             return out
-    
+
         texts = {"across": {}, "down": {}}
         for key, items in data["clues"].items():
             d = "across" if "across" in key.lower() else "down"
