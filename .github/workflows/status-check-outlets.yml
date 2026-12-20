@@ -222,6 +222,18 @@ jobs:
       - name: Test Irish Times Crosaire by date
         if: '!cancelled()'
         run: xword-dl itc -d "july 20, 2026"
+      - name: Test Lookout latest
+        if: '!cancelled()'
+        run: xword-dl lo
+      - name: Test Lookout by date
+        if: '!cancelled()'
+        run: xword-dl lo -d "2026/12/19"
+      - name: Test Lookout Mini latest
+        if: '!cancelled()'
+        run: xword-dl lom
+      - name: Test Lookout Mini by date
+        if: '!cancelled()'
+        run: xword-dl lom -d "2026/12/19"
 #      - name: Test New York Times latest
 #        if: '!cancelled()'
 #        env:
