@@ -6,7 +6,6 @@ from .amuselabsdownloader import AmuseLabsDownloader
 
 class TexasMonthlyDownloader(AmuseLabsDownloader):
     url_base = "https://texasmonthly.amuselabs.com/texasmonthly/"
-    url_set = None
     command = "tm"
     outlet = "Texas Monthly"
     outlet_prefix = "Texas Monthly"
