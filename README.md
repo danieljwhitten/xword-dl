@@ -39,6 +39,9 @@ Supported outlets:
 |*Irish Times Simplex*|`its`|✔️|✔️||
 |*Irish Times Crosaire*|`itc`|✔️|✔️||
 |*Honolulu Civil Beat*|`cb`|✔️|||
+|*The Hindu Mini*|`thm`|✔️|✔️||
+|*The Hindu Sunday Cryptic*|`thc`|✔️|✔️||
+|*Los Angeles Times*|`lat`|✔️|✔️||
 |*Los Angeles Times*|`lat`|✔️|✔️||
 |*Los Angeles Times Midi*|`latd`|✔️|||
 |*Los Angeles Times Mini*|`latm`|✔️|✔️||

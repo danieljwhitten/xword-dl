@@ -162,6 +162,18 @@ jobs:
       - name: Test Civil Beat 
         if: '!cancelled()'
         run: xword-dl cb
+      - name: Test Hindu Mini latest
+        if: '!cancelled()'
+        run: xword-dl thm
+      - name: Test Hindu Mini by date
+        if: '!cancelled()'
+        run: xword-dl thm -d "2026/12/19"
+      - name: Test Hindu Cryptic latest
+        if: '!cancelled()'
+        run: xword-dl thc
+      - name: Test Hindu Cryptic by date
+        if: '!cancelled()'
+        run: xword-dl thc -d "2026/12/19"
       - name: Test LA Times latest
         if: '!cancelled()'
         run: xword-dl lat
