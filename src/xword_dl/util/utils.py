@@ -129,6 +129,7 @@ def read_config_values(heading: str):
 
     return subsettings
 
+
 # Emoji byte range
 EMOJI_RE = re.compile(
     r"(?:[\U0001F000-\U0001FAFF\u2600-\u27BF\u2190-\u21FF\u2B00-\u2BFF\u2900-\u297F]"
@@ -139,6 +140,7 @@ EMOJI_RE = re.compile(
 def is_emoji(s: str) -> bool:
     stripped = s.strip("\ufe0f\u200d")
     return bool(stripped) and all(EMOJI_RE.fullmatch(c) for c in stripped)
+
 
 """An extended puzpy class that carries an ipuz v2 iteration"""
 
