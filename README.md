@@ -21,6 +21,8 @@ Supported outlets:
 |*Guardian Weekend*|`grdw`|✔️||✔️|
 |*Los Angeles Times*|`lat`|✔️|✔️||
 |*Los Angeles Times Mini*|`latm`|✔️|✔️||
+|*Lookout Local*|`lo`|✔️|✔️||
+|*Lookout Local Mini*|`lom`|✔️|✔️||
 |*New York Times*|`nyt`|✔️|✔️|✔️|
 |*New York Times Mini*|`nytm`|✔️|✔️|✔️|
 |*New York Times Midi*|`nytd`|✔️|✔️|✔️|
