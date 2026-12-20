@@ -62,6 +62,9 @@ Supported outlets:
 |*The Oregonian Large*|`ol`|✔️|✔️||
 |*The Oregonian Midi*|`od`|✔️|✔️||
 |*The Oregonian Mini*|`om`|✔️|✔️||
+|*Advance Local Large*|`ol`|✔️|✔️||
+|*Advance Local Midi*|`od`|✔️|✔️||
+|*Advance Local Mini*|`om`|✔️|✔️||
 |*Daily Princetonian*|`prince`|✔️|✔️||
 |*Daily Princetonian Mini*|`prince-mini`|✔️|✔️||
 |*India Mini*|`im`|✔️|✔️||
