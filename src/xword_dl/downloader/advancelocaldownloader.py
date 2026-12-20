@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 from .amuselabsdownloader import AmuseLabsDownloader
 
 
-class OregonianDownloader(AmuseLabsDownloader):
+class AdvanceLocalDownloader(AmuseLabsDownloader):
     url_base = "https://cdn-us.amuselabs.com/pmm/"
     url_set = None
 
@@ -39,22 +39,22 @@ class OregonianDownloader(AmuseLabsDownloader):
         return puzzle
 
 
-class OregonianLargeDownloader(OregonianDownloader):
-    command = "ol"
-    outlet = "The Oregonian Large"
-    outlet_prefix = "Oregonian Large"
+class AdvanceLocalLargeDownloader(AdvanceLocalDownloader):
+    command = "all"
+    outlet = "Advance Local Large"
+    outlet_prefix = "Advance"
     url_set = "advancelocalmedia-or-large-xword"
 
 
-class OregonianMidiDownloader(OregonianDownloader):
-    command = "od"
-    outlet = "The Oregonian Midi"
-    outlet_prefix = "Oregonian Midi"
+class AdvanceLocalMidiDownloader(AdvanceLocalDownloader):
+    command = "ald"
+    outlet = "Advance Local Midi"
+    outlet_prefix = "Advance Midi"
     url_set = "advancelocalmedia-or-midi-xword"
 
 
-class OregonianMiniDownloader(OregonianDownloader):
-    command = "om"
-    outlet = "The Oregonian Mini"
-    outlet_prefix = "Oregonian Mini"
+class AdvanceLocalMiniDownloader(AdvanceLocalDownloader):
+    command = "alm"
+    outlet = "Advance Local Mini"
+    outlet_prefix = "Advance Mini"
     url_set = "advancelocalmedia-or-mini-xword"
