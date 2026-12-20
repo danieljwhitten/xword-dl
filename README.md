@@ -54,6 +54,9 @@ Supported outlets:
 |*Observer Everyman*|`ever`|✔️||✔️|
 |*Observer Speedy*|`spdy`|✔️||✔️|
 |*People Puzzler*|`pp`|✔️|✔️||
+|*The Oregonian Large*|`ol`|✔️|✔️||
+|*The Oregonian Midi*|`od`|✔️|✔️||
+|*The Oregonian Mini*|`om`|✔️|✔️||
 |*Daily Princetonian*|`prince`|✔️|✔️||
 |*Daily Princetonian Mini*|`prince-mini`|✔️|✔️||
 |*India Mini*|`im`|✔️|✔️||

@@ -334,6 +334,24 @@ jobs:
 #      - name: Test Observer Speedy by URL
 #        if: '!cancelled()'
 #        run: xword-dl 'https://observer.co.uk/puzzles/speedy/article/speedy-no-1563'
+      - name: Test Oregonian Large latest
+        if: '!cancelled()'
+        run: xword-dl ol
+      - name: Test Oregonian Large by date
+        if: '!cancelled()'
+        run: xword-dl ol -d "2026-12-19"
+      - name: Test Oregonian Midi latest
+        if: '!cancelled()'
+        run: xword-dl od
+      - name: Test Oregonian Midi by date
+        if: '!cancelled()'
+        run: xword-dl od -d "2026-12-19"
+      - name: Test Oregonian Mini latest
+        if: '!cancelled()'
+        run: xword-dl om
+      - name: Test Oregonian Mini by date
+        if: '!cancelled()'
+        run: xword-dl om -d "2026-12-19"
       - name: Test Puzzmo latest
         if: '!cancelled()'
         run: xword-dl pzm
