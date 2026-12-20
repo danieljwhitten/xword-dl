@@ -472,6 +472,12 @@ jobs:
       - name: Test Slate by date
         if: '!cancelled()'
         run: xword-dl slam -d "nov 15, 2026"
+      - name: Test Texas Monthly latest
+        if: '!cancelled()'
+        run: xword-dl tm
+      - name: Test Texas Monthly by date
+        if: '!cancelled()'
+        run: xword-dl tm -d 2026-11-20
       - name: Test Universal latest
         if: '!cancelled()'
         run: xword-dl uni

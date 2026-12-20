@@ -84,6 +84,7 @@ Supported outlets:
 |*Eugene Sheffer Crossword*|`shef`|✔️|✔️||
 |*Slate Midi*|`sla`|✔️|✔️|✔️|
 |*Slate Mini*|`slam`|✔️|✔️|✔️|
+|*Texas Monthly*|`tm`|✔️|✔️||
 |*Universal*|`uni`|✔️|✔️||
 |*USA Today*|`usa`|✔️|✔️||
 |*Vox*|`vox`|✔️|||
