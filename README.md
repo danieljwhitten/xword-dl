@@ -30,6 +30,9 @@ Supported outlets:
 |*Newsday*|`nd`|✔️|✔️||
 |*Observer Everyman*|`ever`|✔️||✔️|
 |*Observer Speedy*|`spdy`|✔️||✔️|
+|*The Oregonian Large*|`ol`|✔️|✔️||
+|*The Oregonian Midi*|`od`|✔️|✔️||
+|*The Oregonian Mini*|`om`|✔️|✔️||
 |*Daily Princetonian*|`prince`|✔️|✔️||
 |*Daily Princetonian Mini*|`prince-mini`|✔️|✔️||
 |*Puzzmo*|`pzm`|✔️|✔️|✔️|
