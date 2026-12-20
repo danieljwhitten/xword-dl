@@ -19,6 +19,9 @@ Supported outlets:
 |*Guardian Quiptic*|`grdu`|✔️||✔️|
 |*Guardian Speedy*|`grds`|✔️||✔️|
 |*Guardian Weekend*|`grdw`|✔️||✔️|
+|*The Hindu Mini*|`thm`|✔️|✔️||
+|*The Hindu Sunday Cryptic*|`thc`|✔️|✔️||
+|*Los Angeles Times*|`lat`|✔️|✔️||
 |*Los Angeles Times*|`lat`|✔️|✔️||
 |*Los Angeles Times Mini*|`latm`|✔️|✔️||
 |*New York Times*|`nyt`|✔️|✔️|✔️|
