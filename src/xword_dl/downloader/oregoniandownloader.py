@@ -1,4 +1,7 @@
 import re
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
 from .amuselabsdownloader import AmuseLabsDownloader
 
 
@@ -23,6 +26,16 @@ class OregonianDownloader(AmuseLabsDownloader):
             r"-", ".", puzzle.solution
         )  # Sometimes blanks are - instead of .
         puzzle.fill = re.sub(r"[^.]", "-", puzzle.solution)
+
+        # Time zone can throw off date processing, try to extract timestamp and time
+        # zone from data, otherwise leave as-is
+        try:
+            self.date = datetime.fromtimestamp(
+                xw_data["publishTime"] / 1000, tz=ZoneInfo(xw_data["publishTimeZone"])
+            ).date()
+        except (TypeError, ValueError):
+            pass
+
         return puzzle
 
 
